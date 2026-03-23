@@ -1,0 +1,71 @@
+# USV Cluster O&M System – System Configuration
+# All values can be overridden via environment variables prefixed USV_
+
+fleet:
+  id: "FLEET-ALPHA"
+  max_vessels: 50
+  home_base:
+    latitude: 22.2737
+    longitude: 114.1663   # Victoria Harbour, Hong Kong
+
+telemetry:
+  ingest_rate_hz: 1         # nominal telemetry frequency
+  archive_max_records: 10000
+  contact_timeout_s: 30     # seconds before vessel declared lost
+
+health:
+  assessment_interval_s: 60
+  weight_propulsion: 0.50
+  weight_power: 0.20
+  weight_navigation: 0.15
+  weight_hull: 0.10
+  weight_comms: 0.05
+
+maintenance:
+  predictive:
+    check_interval_s: 300
+    rul_horizons:
+      propulsion_port: 72    # hours
+      propulsion_stbd: 72
+      power_system: 48
+      navigation: 168
+      hull_structure: 336
+      communication: 168
+  scheduler:
+    max_concurrent_vessels: 3
+
+fault_detection:
+  suppression_s: 300         # seconds before same fault re-raised
+  cusum_k: 0.5
+  cusum_h: 4.0
+  roc_threshold_sigma: 4.0
+
+mission:
+  default_speed_ms: 5.0
+  waypoint_arrival_tolerance_m: 10.0
+  tick_interval_s: 5.0
+
+communication:
+  shore_station_id: "SHORE-HQ"
+  shore_position:
+    latitude: 22.2737
+    longitude: 114.1663
+  topology_refresh_interval_s: 30
+  link_thresholds:
+    uhf_max_range_m: 20000
+    lora_max_range_m: 100000
+
+digital_twin:
+  sim_hz: 10               # physics steps per second
+  position_divergence_threshold_m: 50
+  speed_divergence_threshold_ms: 0.5
+  divergence_persist_s: 30
+
+api:
+  host: "0.0.0.0"
+  port: 8000
+  log_level: "info"
+
+logging:
+  level: "INFO"
+  format: "%(asctime)s [%(levelname)s] %(name)s: %(message)s"

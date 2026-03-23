@@ -1,0 +1,32 @@
+# USV Cluster Intelligent O&M System – Python Dependencies
+# Core (required)
+# (The system uses only Python standard library for the core;
+#  no mandatory third-party deps – all heavy libraries are optional.)
+
+# REST API server (optional, needed for --api flag)
+fastapi>=0.110.0
+uvicorn[standard]>=0.29.0
+pydantic>=2.6.0
+
+# Testing
+pytest>=8.1.0
+pytest-asyncio>=0.23.0
+
+# Development / linting
+black>=24.0.0
+ruff>=0.4.0
+mypy>=1.9.0
+
+# Monitoring / logging (optional but recommended for production)
+structlog>=24.0.0
+
+# Time-series database integration (optional production add-ons)
+# influxdb-client>=1.43.0
+# sqlalchemy>=2.0.0
+# asyncpg>=0.29.0
+
+# Heavy ML add-ons (optional – swap in for predictive maintenance models)
+# numpy>=1.26.0
+# pandas>=2.2.0
+# scikit-learn>=1.4.0
+# torch>=2.2.0
